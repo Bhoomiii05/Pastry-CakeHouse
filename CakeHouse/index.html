@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pastry Cakehouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial", sans-serif;
+      }
+
+      body {
+        background-color: #ffeaf4;
+        color: #333;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background-color: #ffcadd;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 999;
+      }
+
+      .brand {
+        font-family: "Pacifico", cursive;
+        font-size: 28px;
+        color: #d63384;
+      }
+
+      nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: #444;
+        font-weight: bold;
+        transition: color 0.3s ease;
+      }
+
+      nav a:hover {
+        color: #d63384;
+      }
+
+      .home {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 50px;
+        background: url("wave-bg.png") no-repeat bottom right / cover;
+        height: 90vh;
+      }
+
+      .home-content {
+        flex: 1;
+      }
+
+      .home-content h1 {
+        font-size: 48px;
+        color: #d63384;
+      }
+
+      .home-content p {
+        font-size: 18px;
+        margin: 20px 0;
+      }
+
+      .home-content .cta-button {
+        padding: 12px 24px;
+        background-color: #d63384;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: "Pacifico", cursive;
+        font-size: 18px;
+      }
+
+      .home-img {
+        flex: 1;
+      }
+
+      .home-img img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: contain;
+      }
+
+      .slider-section {
+        background-color: #fff0f7;
+        padding: 40px 20px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .slider-title {
+        text-align: center;
+        font-size: 32px;
+        color: #d63384;
+        margin-bottom: 20px;
+      }
+
+      .slider-wrapper {
+        display: flex;
+        animation: slide 30s linear infinite;
+        gap: 30px;
+        white-space: nowrap;
+      }
+
+      .slider-wrapper img {
+        display: inline-block;
+        width: 200px;
+        height: 150px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+
+      @keyframes slide {
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      .price-section {
+        background-color: #ffeaf4;
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      .price-title {
+        font-size: 30px;
+        color: #d63384;
+        margin-bottom: 30px;
+      }
+
+      .cake-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .cake-card {
+        background-color: white;
+        padding: 15px;
+        border-radius: 12px;
+        width: 180px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .cake-card img {
+        width: 100%;
+        height: 120px;
+        border-radius: 10px;
+        object-fit: cover;
+      }
+
+      .cake-card h4 {
+        margin: 10px 0 5px;
+        color: #d63384;
+      }
+
+      .menu-section {
+        background: url("https://www.transparenttextures.com/patterns/scribble-light.png");
+        padding: 40px 20px;
+        text-align: center;
+      }
+
+      .menu-section h2 {
+        font-size: 30px;
+        color: #d63384;
+        margin-bottom: 20px;
+      }
+
+      .menu-section p {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      footer {
+        background-color: #ffcadd;
+        color: #333;
+        padding: 20px;
+        text-align: center;
+      }
+
+      footer p {
+        margin: 5px 0;
+      }
+
+      .modal {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        z-index: 100;
+        /* padding-top: 60px; */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        /* overflow: auto; */
+        background-color: rgba(255, 192, 203, 0.9);
+      }
+
+      .modal-content {
+        background: url("bakery-bg.jpg") center/cover no-repeat;
+        backdrop-filter: blur(5px);
+        border-radius: 20px;
+        padding: 30px;
+        width: 32%;
+        /* height: 60%; */
+        position: relative;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        font-family: "Poppins", sans-serif;
+        color: #fff;
+        font-weight: 600;
+      }
+      .modal-content input,
+      .modal-content label,
+      .modal-content h2 {
+        color: white;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+      }
+
+      .modal-content h2 {
+        color: #f18ec0;
+        margin-bottom: 15px;
+      }
+
+      .modal-content label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+      }
+
+      .modal-content select,
+      .modal-content textarea {
+        width: 90%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+
+      .order-img {
+        width: 80px;
+        margin-bottom: 15px;
+      }
+
+      .submit-btn {
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .submit-btn:hover {
+        background-color: #ff1493;
+      }
+
+      .close {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        color: #d63384;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="brand">Pastry Cakehouse</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="home" id="home">
+      <div class="home-content">
+        <h1>Delight in Every Bite</h1>
+        <p>
+          Freshly baked cakes, donuts, and more. Indulge your sweet tooth today!
+        </p>
+        <button class="cta-button">Order Now</button>
+      </div>
+      <div class="home-img">
+        <img src="cake1.png" alt="Tasty Cake" />
+      </div>
+    </section>
+
+    <section class="slider-section">
+      <h2 class="slider-title">New Arrivals</h2>
+      <div class="slider-wrapper">
+        <img src="img1.png" alt="Strawberry Donut" />
+        <img src="img2.png" alt="Rainbow Cupcake" />
+        <img src="img3.png" alt="Choco Lava" />
+        <img src="img4.png" alt="Blueberry Cheesecake" />
+        <img src="img5.png" alt="Raspberry Tart" />
+        <img src="img6.png" alt="Caramel Brownie" />
+      </div>
+    </section>
+
+    <section class="price-section">
+      <h2 class="price-title">Popular Picks</h2>
+      <div class="cake-cards">
+        <div class="cake-card">
+          <img src="choco.png" />
+          <h4>Chocolate Cake</h4>
+          <p>₹299</p>
+        </div>
+        <div class="cake-card">
+          <img src="vani.png" />
+          <h4>Vanilla Delight</h4>
+          <p>₹249</p>
+        </div>
+        <div class="cake-card">
+          <img src="red.png" />
+          <h4>Red Velvet</h4>
+          <p>₹399</p>
+        </div>
+        <div class="cake-card">
+          <img src="cheese.png" />
+          <h4>Cheesecake</h4>
+          <p>₹350</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <h2>Our Menu & Pastries</h2>
+      <p>
+        Explore our wide range of freshly baked goodies from donuts, croissants,
+        muffins, cupcakes, and more! Each item is crafted with love and premium
+        ingredients.
+      </p>
+    </section>
+
+    <footer id="contact">
+      <p>&copy; 2025 Pastry Cakehouse. All rights reserved.</p>
+      <p>Email: info@pastrycakehouse.com | Phone: +91 9876543210</p>
+      <p>Follow us on Instagram @pastrycakehouse</p>
+    </footer>
+
+    <!-- Modal -->
+    <!-- Order Now Modal -->
+    <div id="orderModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Place Your Order</h2>
+
+        <form id="orderForm">
+          <label for="cake">Select Your Cake:</label>
+          <select id="cake" name="cake" required>
+            <option value="">-- Choose a Cake --</option>
+            <option value="Chocolate Lava Cake">Chocolate Lava Cake</option>
+            <option value="Vanilla Dream Cake">Vanilla Dream Cake</option>
+            <option value="Donut Bombs">Donut Bombs</option>
+            <option value="Berry Delight">Berry Delight</option>
+            <option value="Strawberry Cupcake">Strawberry Cupcake</option>
+            <option value="Raspberry Roll">Raspberry Roll</option>
+          </select>
+
+          <label for="address">Enter Delivery Address:</label>
+          <textarea
+            id="address"
+            name="address"
+            rows="3"
+            required
+            placeholder="Your full address"
+          ></textarea>
+
+          <button type="submit" class="submit-btn">Submit Order</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // Open modal
+      document.querySelectorAll(".cta-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.getElementById("orderModal").style.display = "flex";
+        });
+      });
+
+      // Close modal
+      document.querySelector(".close").onclick = function () {
+        document.getElementById("orderModal").style.display = "none";
+      };
+
+      // Close if clicked outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("orderModal");
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      // Handle form submission
+      document
+        .getElementById("orderForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const cake = document.getElementById("cake").value;
+          const address = document.getElementById("address").value;
+          alert(
+            `🎂 Your order for "${cake}" will be delivered to:\n📍 ${address}`
+          );
+          document.getElementById("orderModal").style.display = "none";
+          this.reset();
+        });
+    </script>
+  </body>
+</html>
